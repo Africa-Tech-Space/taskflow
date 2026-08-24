@@ -10,7 +10,7 @@ router.get('/', async (req, res) => {
   const pageSize = parseInt(req.query.pageSize) || 5;
 
   const start = (page - 1) * pageSize;
-  const end = start + pageSize - 1;
+  const end = start + pageSize;
   const tasks = db.tasks.slice(start, end);
 
   res.json({ page, pageSize, total: db.tasks.length, tasks });
